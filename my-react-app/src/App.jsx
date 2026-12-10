@@ -3,6 +3,7 @@ import { createContext, useContext, useState } from "react";
 import ProductList from "./components/ProductList.jsx";
 import Cart from "./components/Cart.jsx";
 import Statistics from "./components/Statistics.jsx";
+import CartContext from "./CartContext";
 import "./components/Product.css";
 import "./App.css";
 
@@ -41,6 +42,20 @@ function Header({ user }) {
 export default function App() {
   const user = "Keelan";
 
+  const [cart, setCart] = useState([]);
+
+  function addToCart(product) {
+    setCart([...cart, product]);
+  }
+
+  function removeFromCart(index) {
+    setCart(cart.filter((_, i) => i !== index));
+  }
+
+  function clearCart() {
+    setCart([]);
+  }
+
   const products = [
     { id: 1, name: "GTA VI", price: 80, category: "Open World", image: "/images/gta.jpg" },
     { id: 2, name: "Red Dead Redemption", price: 60, category: "Open World", image: "/images/rdr.jpg" },
@@ -55,22 +70,26 @@ export default function App() {
 
   return (
     <UserContext.Provider value={user}>
-      <div className="app">
-        <h1>Online Store ( for {user}!!)</h1>
-        <Header user={user} />
+      <CartContext.Provider
+        value={{ cart, addToCart, removeFromCart, clearCart }}
+      >
+        <div className="app">
+          <h1>Online Store ( for {user}!!)</h1>
+          <Header user={user} />
 
-        <hr />
+          <hr />
 
-        <ProductList products={products} />
+          <ProductList products={products} />
 
-        <hr />
+          <hr />
 
-        <Cart />
+          <Cart />
 
-        <hr />
+          <hr />
 
-        <Statistics />
-      </div>
+          <Statistics />
+        </div>
+      </CartContext.Provider>
     </UserContext.Provider>
   );
 }
