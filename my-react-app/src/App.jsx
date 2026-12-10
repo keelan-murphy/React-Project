@@ -45,6 +45,11 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [popupMessage, setPopupMessage] = useState("");
 
+  // Discount extras
+  const [discountInput, setDiscountInput] = useState("");
+  const [discountPercent, setDiscountPercent] = useState(0);
+  const [discountMessage, setDiscountMessage] = useState("");
+
   const [products, setProducts] = useState([
     { id: 1, name: "GTA VI", price: 80, category: "Open World", image: "/images/gta.jpg", stock: 5 },
     { id: 2, name: "Red Dead Redemption", price: 60, category: "Open World", image: "/images/rdr.jpg", stock: 4 },
@@ -79,6 +84,16 @@ export default function App() {
     setCart([]);
   }
 
+  function applyDiscount() {
+    if (discountInput.trim().toUpperCase() === "SAVE10") {
+      setDiscountPercent(10);
+      setDiscountMessage("Discount applied: 10% off");
+    } else {
+      setDiscountPercent(0);
+      setDiscountMessage("Invalid discount code");
+    }
+  }
+
   useEffect(() => {
     document.title = "Cart (" + cart.length + " items)";
   }, [cart]);
@@ -101,7 +116,18 @@ export default function App() {
   return (
     <UserContext.Provider value={user}>
       <CartContext.Provider
-        value={{ cart, addToCart, removeFromCart, clearCart, popupMessage }}
+        value={{
+          cart,
+          addToCart,
+          removeFromCart,
+          clearCart,
+          popupMessage,
+          discountInput,
+          setDiscountInput,
+          discountPercent,
+          discountMessage,
+          applyDiscount,
+        }}
       >
         <div className="app">
           <h1>Online Store ( for {user}!!)</h1>
