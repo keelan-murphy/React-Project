@@ -45,8 +45,30 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [popupMessage, setPopupMessage] = useState("");
 
+  const [products, setProducts] = useState([
+    { id: 1, name: "GTA VI", price: 80, category: "Open World", image: "/images/gta.jpg", stock: 5 },
+    { id: 2, name: "Red Dead Redemption", price: 60, category: "Open World", image: "/images/rdr.jpg", stock: 4 },
+    { id: 3, name: "Ghost of Tsushima", price: 45, category: "Open World", image: "/images/got.jpg", stock: 6 },
+    { id: 4, name: "Resident Evil 8", price: 50, category: "Action", image: "/images/re8.jpg", stock: 3 },
+    { id: 5, name: "Uncharted", price: 20, category: "Action", image: "/images/uncharted.jpg", stock: 8 },
+    { id: 6, name: "Call of Duty", price: 70, category: "Action", image: "/images/cod.jpg", stock: 5 },
+    { id: 7, name: "Fifa", price: 10, category: "Sports", image: "/images/fifa.jpg", stock: 7 },
+    { id: 8, name: "Mario Kart", price: 60, category: "Sports", image: "/images/mk.jpg", stock: 4 },
+    { id: 9, name: "Minecraft", price: 25, category: "Open World", image: "/images/mc.jpg", stock: 10 },
+  ]);
+
   function addToCart(product) {
+    if (product.stock <= 0) {
+      return;
+    }
+
     setCart([...cart, product]);
+
+    setProducts(
+      products.map((p) =>
+        p.id === product.id ? { ...p, stock: p.stock - 1 } : p
+      )
+    );
   }
 
   function removeFromCart(index) {
@@ -75,18 +97,6 @@ export default function App() {
 
     return () => clearTimeout(timer);
   }, [cart]);
-
-  const products = [
-    { id: 1, name: "GTA VI", price: 80, category: "Open World", image: "/images/gta.jpg" },
-    { id: 2, name: "Red Dead Redemption", price: 60, category: "Open World", image: "/images/rdr.jpg" },
-    { id: 3, name: "Ghost of Tsushima", price: 45, category: "Open World", image: "/images/got.jpg" },
-    { id: 4, name: "Resident Evil 8", price: 50, category: "Action", image: "/images/re8.jpg" },
-    { id: 5, name: "Uncharted", price: 20, category: "Action", image: "/images/uncharted.jpg" },
-    { id: 6, name: "Call of Duty", price: 70, category: "Action", image: "/images/cod.jpg" },
-    { id: 7, name: "Fifa", price: 10, category: "Sports", image: "/images/fifa.jpg" },
-    { id: 8, name: "Mario Kart", price: 60, category: "Sports", image: "/images/mk.jpg" },
-    { id: 9, name: "Minecraft", price: 25, category: "Open World", image: "/images/mc.jpg" },
-  ];
 
   return (
     <UserContext.Provider value={user}>

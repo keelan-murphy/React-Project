@@ -46,6 +46,7 @@ function ProductList(props) {
               price={product.price}
               category={product.category}
               image={product.image}
+              stock={product.stock}
             />
           ))
         )}
