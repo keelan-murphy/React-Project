@@ -7,9 +7,15 @@ function Statistics() {
   const totalItems = cart.length;
   const totalValue = cart.reduce((sum, item) => sum + item.price, 0);
 
-  const openWorldCount = cart.filter((item) => item.category === "Open World").length;
-  const actionCount = cart.filter((item) => item.category === "Action").length;
-  const sportsCount = cart.filter((item) => item.category === "Sports").length;
+  const openWorldCount = cart.filter(
+    (item) => item.category === "Open World"
+  ).length;
+  const actionCount = cart.filter(
+    (item) => item.category === "Action"
+  ).length;
+  const sportsCount = cart.filter(
+    (item) => item.category === "Sports"
+  ).length;
 
   return (
     <div>

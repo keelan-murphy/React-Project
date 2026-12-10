@@ -1,5 +1,5 @@
 import React from "react";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import ProductList from "./components/ProductList.jsx";
 import Cart from "./components/Cart.jsx";
 import Statistics from "./components/Statistics.jsx";
@@ -43,6 +43,7 @@ export default function App() {
   const user = "Keelan";
 
   const [cart, setCart] = useState([]);
+  const [popupMessage, setPopupMessage] = useState("");
 
   function addToCart(product) {
     setCart([...cart, product]);
@@ -55,6 +56,25 @@ export default function App() {
   function clearCart() {
     setCart([]);
   }
+
+  useEffect(() => {
+    document.title = "Cart (" + cart.length + " items)";
+  }, [cart]);
+
+  useEffect(() => {
+    if (cart.length === 0) {
+      setPopupMessage("");
+      return;
+    }
+
+    setPopupMessage("You now have " + cart.length + " item(s) in your cart");
+
+    const timer = setTimeout(() => {
+      setPopupMessage("");
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [cart]);
 
   const products = [
     { id: 1, name: "GTA VI", price: 80, category: "Open World", image: "/images/gta.jpg" },
@@ -71,7 +91,7 @@ export default function App() {
   return (
     <UserContext.Provider value={user}>
       <CartContext.Provider
-        value={{ cart, addToCart, removeFromCart, clearCart }}
+        value={{ cart, addToCart, removeFromCart, clearCart, popupMessage }}
       >
         <div className="app">
           <h1>Online Store ( for {user}!!)</h1>

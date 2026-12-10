@@ -1,14 +1,24 @@
-import Product from './Product.jsx'
+import { useState } from "react";
+import Product from "./Product.jsx";
 
-// ProductList receives the products array through props
-// map() turns each product object into a <Product /> component
 function ProductList(props) {
+  const [search, setSearch] = useState("");
+
+  const filteredProducts = props.products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div>
       <h2>Products</h2>
+      <input
+        type="text"
+        placeholder="Search products..."
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
       <div className="product-container">
-        {props.products.map((product) => (
-          // key must be unique - that is why each product has an id
+        {filteredProducts.map((product) => (
           <Product
             key={product.id}
             id={product.id}
@@ -20,7 +30,7 @@ function ProductList(props) {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default ProductList
+export default ProductList;
