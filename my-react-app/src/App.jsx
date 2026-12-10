@@ -28,10 +28,12 @@ function Navbar() {
 
 function Header({ user }) {
   return (
-    <div style={{ border: "1px solid green", padding: "10px" }}>
-      <h2>Header</h2>
-      <Navbar/>
-    </div>
+    <header className="site-header">
+      <div>
+        <h2>Game Store</h2>
+        <Navbar />
+      </div>
+    </header>
   );
 }
 

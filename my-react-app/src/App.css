@@ -1,3 +1,34 @@
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.site-header {
+  background-color: #1f4e79;
+  color: white;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-header h2 {
+  color: white;
+  margin: 0;
+}
+
+.cart-badge {
+  background: #c45c26;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+}
 body {
   background-color: #e8e8e8;
   font-family: Arial, sans-serif;
