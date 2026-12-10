@@ -9,8 +9,8 @@ function Product(props) {
     <div className="product-card">
       <img src={props.image} alt={props.name} />
       <h3>{props.name}</h3>
-      <p>€{props.price}</p>
-      <p>{props.category}</p>
+      <p className="price">€{props.price}</p>
+      <p className="category">{props.category}</p>
       <button onClick={() => console.log("Add to cart:", props.name)}>
         Add to Cart
       </button>
